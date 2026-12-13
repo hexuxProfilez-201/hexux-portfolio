@@ -1,0 +1,264 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Design tokens — Debian monochrome + crimson, liquid glass
+   shadcn convention: HSL triplets consumed as hsl(var(--token)).
+   Brand: #D70A53 = 338 91% 44%   |   #A80030 = 341 100% 33%
+   ========================================================================== */
+@layer base {
+  :root {
+    /* ---------- LIGHT: crisp cool-white ---------- */
+    --background: 270 14% 97%;            /* #F7F6F8 */
+    --foreground: 240 10% 6%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 6%;
+    --primary: 338 91% 44%;               /* #D70A53 */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 260 8% 92%;
+    --secondary-foreground: 240 10% 12%;
+    --muted: 260 8% 93%;
+    --muted-foreground: 240 5% 38%;
+    --accent: 341 100% 33%;               /* #A80030 */
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 78% 46%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 260 8% 86%;
+    --input: 260 8% 86%;
+    --ring: 338 91% 44%;
+    --radius: 1rem;
+
+    /* Brand (mode-independent hues, exposed for alpha use) */
+    --crimson: 338 91% 44%;
+    --crimson-deep: 341 100% 33%;
+
+    /* Liquid glass */
+    --glass-bg: 0 0% 100% / 0.55;
+    --glass-bg-strong: 0 0% 100% / 0.78;
+    --glass-tint: 338 91% 44% / 0.07;
+    --glass-border: 240 10% 100% / 0.7;
+    --glass-edge: 240 10% 10% / 0.08;
+    --glass-highlight: 0 0% 100% / 0.9;   /* top inner rim */
+    --glass-lowlight: 240 10% 10% / 0.06; /* bottom inner rim */
+    --glass-sheen: 0 0% 100% / 0.55;
+    --glass-blur: 18px;
+    --glass-saturate: 170%;
+    --glass-shadow-stack:
+      inset 0 1px 0 hsl(var(--glass-highlight)),
+      inset 0 -1px 0 hsl(var(--glass-lowlight)),
+      0 1px 2px hsl(240 20% 10% / 0.06),
+      0 12px 32px -12px hsl(240 20% 10% / 0.18);
+    --glass-shadow-lift:
+      inset 0 1px 0 hsl(var(--glass-highlight)),
+      inset 0 -1px 0 hsl(var(--glass-lowlight)),
+      0 2px 4px hsl(240 20% 10% / 0.08),
+      0 20px 44px -14px hsl(338 91% 44% / 0.28);
+
+    /* Ambient backdrop (gives glass something to refract) */
+    --ambient-a: 338 91% 44% / 0.16;
+    --ambient-b: 341 100% 33% / 0.10;
+    --ambient-c: 240 10% 40% / 0.08;
+  }
+
+  .dark {
+    /* ---------- DARK: deep ink (#0A0A0C) ---------- */
+    --background: 240 9% 4%;              /* #0A0A0C */
+    --foreground: 260 10% 94%;
+    --card: 240 8% 7%;
+    --card-foreground: 260 10% 94%;
+    --popover: 240 8% 7%;
+    --popover-foreground: 260 10% 94%;
+    --primary: 338 91% 48%;               /* lifted slightly for AA on ink */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 6% 12%;
+    --secondary-foreground: 260 10% 94%;
+    --muted: 240 6% 11%;
+    --muted-foreground: 240 5% 64%;
+    --accent: 341 100% 33%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 52%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 6% 16%;
+    --input: 240 6% 16%;
+    --ring: 338 91% 52%;
+
+    --glass-bg: 240 10% 100% / 0.045;
+    --glass-bg-strong: 240 10% 100% / 0.09;
+    --glass-tint: 338 91% 44% / 0.06;
+    --glass-border: 0 0% 100% / 0.12;
+    --glass-edge: 0 0% 100% / 0.06;
+    --glass-highlight: 0 0% 100% / 0.22;
+    --glass-lowlight: 0 0% 0% / 0.5;
+    --glass-sheen: 0 0% 100% / 0.10;
+    --glass-blur: 22px;
+    --glass-saturate: 150%;
+    --glass-shadow-stack:
+      inset 0 1px 0 hsl(var(--glass-highlight)),
+      inset 0 -1px 0 hsl(var(--glass-lowlight)),
+      0 1px 2px hsl(0 0% 0% / 0.5),
+      0 16px 40px -14px hsl(0 0% 0% / 0.75);
+    --glass-shadow-lift:
+      inset 0 1px 0 hsl(var(--glass-highlight)),
+      inset 0 -1px 0 hsl(var(--glass-lowlight)),
+      0 2px 4px hsl(0 0% 0% / 0.5),
+      0 22px 52px -14px hsl(338 91% 44% / 0.42);
+
+    --ambient-a: 338 91% 44% / 0.22;
+    --ambient-b: 341 100% 33% / 0.18;
+    --ambient-c: 240 10% 60% / 0.05;
+  }
+
+  * { @apply border-border; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+    min-height: 100dvh;
+    /* Ambient crimson light behind the glass layers */
+    background-image:
+      radial-gradient(60rem 40rem at 12% -8%, hsl(var(--ambient-a)), transparent 60%),
+      radial-gradient(50rem 36rem at 100% 18%, hsl(var(--ambient-b)), transparent 62%),
+      radial-gradient(44rem 32rem at 40% 110%, hsl(var(--ambient-c)), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection { background: hsl(var(--crimson) / 0.35); }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* Type scale (fluid) */
+  h1 { @apply font-semibold tracking-tight; font-size: clamp(2.25rem, 1.6rem + 3vw, 4.25rem); line-height: 1.04; }
+  h2 { @apply font-semibold tracking-tight; font-size: clamp(1.6rem, 1.25rem + 1.6vw, 2.5rem); line-height: 1.1; }
+  h3 { @apply font-medium tracking-tight; font-size: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem); line-height: 1.25; }
+  p  { max-width: 70ch; }
+}
+
+/* ==========================================================================
+   Liquid glass primitives
+   Layering (back → front): backdrop blur → tint → sheen gradient → inner rims → drop shadow
+   ========================================================================== */
+@layer components {
+  .glass {
+    position: relative;
+    isolation: isolate;
+    background:
+      linear-gradient(135deg, hsl(var(--glass-sheen)) 0%, transparent 38%),
+      linear-gradient(0deg, hsl(var(--glass-tint)), hsl(var(--glass-tint))),
+      hsl(var(--glass-bg));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    border: 1px solid hsl(var(--glass-border));
+    box-shadow: var(--glass-shadow-stack);
+  }
+
+  .glass-strong {
+    @apply glass;
+    background:
+      linear-gradient(135deg, hsl(var(--glass-sheen)) 0%, transparent 42%),
+      hsl(var(--glass-bg-strong));
+  }
+
+  /* Crimson-tinted glass for primary actions / highlights */
+  .glass-crimson {
+    @apply glass;
+    background:
+      linear-gradient(135deg, hsl(0 0% 100% / 0.28) 0%, transparent 45%),
+      linear-gradient(180deg, hsl(var(--crimson) / 0.85), hsl(var(--crimson-deep) / 0.9));
+    border-color: hsl(0 0% 100% / 0.28);
+    color: hsl(var(--primary-foreground));
+    box-shadow:
+      inset 0 1px 0 hsl(0 0% 100% / 0.45),
+      inset 0 -1px 0 hsl(0 0% 0% / 0.25),
+      0 10px 28px -10px hsl(var(--crimson) / 0.65);
+  }
+
+  /*
+    Refractive glass: uses the #container-glass SVG filter from index.html.
+    Declaration order matters — browsers that can't parse url() inside
+    backdrop-filter drop the 2nd line and keep the blur fallback.
+  */
+  .glass-refract {
+    @apply glass;
+    -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 0.6)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(calc(var(--glass-blur) * 0.6)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(calc(var(--glass-blur) * 0.4)) url(#container-glass) saturate(var(--glass-saturate));
+  }
+
+  /* Tactile: lift on hover, press-in on active */
+  .glass-interactive {
+    transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1),
+                box-shadow 220ms ease, border-color 220ms ease;
+    will-change: transform;
+  }
+  .glass-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--glass-shadow-lift);
+    border-color: hsl(var(--crimson) / 0.45);
+  }
+  .glass-interactive:active {
+    transform: translateY(0) scale(0.985);
+    box-shadow:
+      inset 0 2px 6px hsl(var(--glass-lowlight)),
+      inset 0 1px 0 hsl(var(--glass-highlight) / 0.4);
+  }
+
+  /* Optional animated specular sweep (use sparingly, e.g. hero card) */
+  .glass-sheen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 40%, hsl(var(--glass-sheen)) 50%, transparent 60%);
+    background-size: 200% 100%;
+    animation: glass-sheen 6s linear infinite;
+    mix-blend-mode: soft-light;
+  }
+
+  /* Terminal-style prompt helper for Linux flavour */
+  .prompt::before { content: "$ "; color: hsl(var(--crimson)); font-family: theme("fontFamily.mono"); }
+}
+
+@layer utilities {
+  .text-crimson-gradient {
+    background: linear-gradient(90deg, #D70A53, #A80030);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .scrollbar-hidden { scrollbar-width: none; }
+  .scrollbar-hidden::-webkit-scrollbar { display: none; }
+}
+
+/* ==========================================================================
+   Accessibility fallbacks
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Users who ask for less transparency, or browsers without backdrop-filter, get solid surfaces */
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-strong, .glass-refract {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: hsl(var(--card));
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass, .glass-strong, .glass-refract { background: hsl(var(--card) / 0.92); }
+}

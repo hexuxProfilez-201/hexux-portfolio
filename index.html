@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id" class="dark" suppressHydrationWarning>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Batin Abdillah Hanif (Hexüx) — Linux &amp; Network Admin | PKL Portfolio</title>
+    <meta name="description" content="Portfolio PKL Batin Abdillah Hanif — siswa TKJ SMKN 54 Jakarta. Linux server (Debian, BIND9, Samba, VSFTPD, LEMP) dan jaringan (MTCNA, Cisco, MikroTik)." />
+    <meta name="theme-color" content="#0A0A0C" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F6F5F7" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply saved/system theme before first paint (no flash). Must match ThemeProvider storage key. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("hexux-theme");
+          var theme = stored || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          var root = document.documentElement;
+          root.classList.remove("light", "dark");
+          root.classList.add(theme === "light" ? "light" : "dark");
+          root.style.colorScheme = theme === "light" ? "light" : "dark";
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <!--
+      Liquid-glass refraction filter. Referenced from CSS as url(#container-glass)
+      (see .glass-refract in src/index.css). Chromium-only inside backdrop-filter;
+      other browsers fall back to blur + saturate automatically.
+    -->
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="0"
+      height="0"
+      style="position: absolute; width: 0; height: 0; overflow: hidden"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <defs>
+        <filter
+          id="container-glass"
+          x="0%"
+          y="0%"
+          width="100%"
+          height="100%"
+          color-interpolation-filters="sRGB"
+        >
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.008 0.008"
+            numOctaves="2"
+            seed="54"
+            result="noise"
+          />
+          <feGaussianBlur in="noise" stdDeviation="2" result="softNoise" />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="softNoise"
+            scale="70"
+            xChannelSelector="R"
+            yChannelSelector="G"
+            result="displaced"
+          />
+          <feGaussianBlur in="displaced" stdDeviation="0.6" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
